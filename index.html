@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="SG COE &amp; PARF Depreciation — Singapore LTA car ownership cost breakdown: OMV, tiered ARF (100%–320%), COE Cat A/B, PARF rebate (capped at $60k), and 10-year annual depreciation offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SG COE &amp; PARF Depreciation">
+  <meta property="og:description" content="Calculate Singapore car OMV, tiered ARF (100%–320%), COE Cat A/B, PARF rebate, and 10-year annual depreciation offline.">
+  <title>SG COE &amp; PARF Depreciation</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle">SG COE &amp; PARF</strong>
+          <span class="region-badge" data-text="regionBadge">SG Only</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help &amp; Rules" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <section class="card hero-card" aria-live="polite">
+      <div class="hero-head">
+        <span class="label" data-text="heroLabel">10-year annual depreciation</span>
+        <span id="statusPill" class="status-pill" data-status="uncapped">PARF cap S$60,000</span>
+      </div>
+      <div class="hero-metric">
+        <output id="annualDeprecValue" dir="ltr">S$0</output>
+        <span class="hero-unit" data-text="perYearUnit">/ yr</span>
+      </div>
+      <span id="monthlyApprox" class="sub-metric num"></span>
+      <div class="hero-foot">
+        <div class="hero-stat">
+          <span class="muted" data-text="upfrontLabel">Est. drive-away price</span>
+          <strong id="upfrontValue" class="num" dir="ltr">S$0</strong>
+        </div>
+        <div class="hero-stat hero-stat-end">
+          <span class="muted" data-text="parfTenLabel">Yr-10 PARF rebate</span>
+          <strong id="parfTenValue" class="num accent-text" dir="ltr">S$0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card controls-card">
+      <div class="field">
+        <span class="label" data-text="coeCatLabel">COE category (preset)</span>
+        <div class="mode-row" role="group">
+          <button type="button" class="mode-btn" data-coe-cat="A">
+            <strong data-text="catABtn">Cat A</strong>
+            <small data-text="catASub">≤1,600cc / ≤110kW EV</small>
+          </button>
+          <button type="button" class="mode-btn" data-coe-cat="B">
+            <strong data-text="catBBtn">Cat B</strong>
+            <small data-text="catBSub">&gt;1,600cc / &gt;110kW EV</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="num-grid">
+        <div class="field">
+          <label for="omv" class="label" data-text="omvLabel">OMV (Open Market Value, S$)</label>
+          <div class="stepper">
+            <button id="omvDown" type="button" aria-label="-2000">−2k</button>
+            <input id="omv" type="number" inputmode="numeric" min="5000" max="300000" step="1000" value="30000">
+            <button id="omvUp" type="button" aria-label="+2000">+2k</button>
+          </div>
+          <input id="omvRange" type="range" min="10000" max="150000" step="1000" value="30000" aria-label="OMV slider">
+        </div>
+
+        <div class="field">
+          <label for="coe" class="label" data-text="coeLabel">COE premium (S$)</label>
+          <div class="stepper">
+            <button id="coeDown" type="button" aria-label="-2000">−2k</button>
+            <input id="coe" type="number" inputmode="numeric" min="0" max="250000" step="1000" value="98000">
+            <button id="coeUp" type="button" aria-label="+2000">+2k</button>
+          </div>
+          <input id="coeRange" type="range" min="40000" max="180000" step="1000" value="98000" aria-label="COE slider">
+        </div>
+      </div>
+
+      <div class="num-grid">
+        <div class="field">
+          <div class="label-row">
+            <label for="margin" class="label" data-text="marginLabel">Dealer margin / add-on (S$)</label>
+            <small class="muted" data-text="marginHint">Set S$0 for pure statutory LTA cost</small>
+          </div>
+          <div class="stepper">
+            <button id="marginDown" type="button" aria-label="-2000">−2k</button>
+            <input id="margin" type="number" inputmode="numeric" min="0" max="150000" step="1000" value="15000">
+            <button id="marginUp" type="button" aria-label="+2000">+2k</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="vesLabel">VES / EV ARF offset</span>
+          <div class="ves-grid" role="group">
+            <button type="button" class="pill-sm" data-ves="-30000" data-text="vesEv">EV −S$30k</button>
+            <button type="button" class="pill-sm" data-ves="-22500" data-text="vesClean">VES A −S$22.5k</button>
+            <button type="button" class="pill-sm" data-ves="0" data-text="vesNeutral">Band B S$0</button>
+            <button type="button" class="pill-sm" data-ves="15000" data-text="vesC1">Band C1 +S$15k</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="arf-strip">
+        <div class="arf-head">
+          <span class="label" data-text="arfBarLabel">Tiered ARF breakdown (100%–320%)</span>
+          <strong id="arfTotalTag" class="num muted" dir="ltr"></strong>
+        </div>
+        <div id="arfTierBar" class="tier-bar" aria-hidden="true"></div>
+        <div id="arfTierList" class="tier-list num"></div>
+      </div>
+
+      <div class="chart-head">
+        <h2 class="chart-title" data-text="chartTitle">10-Year Depreciation &amp; Paper Value</h2>
+        <div class="legend" dir="ltr">
+          <span class="leg-item"><i class="swatch swatch-annual"></i><span data-text="chartLegendAnnual">Annual deprec.</span></span>
+          <span class="leg-item"><i class="swatch swatch-paper"></i><span data-text="chartLegendPaper">Paper value</span></span>
+        </div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="deprecSvg" viewBox="0 0 640 236" role="img" aria-label="10-year depreciation and paper value chart"></svg>
+      </div>
+
+      <div class="inspect-bar">
+        <label for="inspectYear" class="label" data-text="inspectYearLabel">Inspect deregistration at</label>
+        <strong id="inspectYearVal" class="num" dir="ltr">Year 10</strong>
+      </div>
+      <input id="inspectYear" type="range" min="1" max="10" step="1" value="10">
+
+      <div class="breakdown-grid">
+        <div class="bd-cell">
+          <span data-text="bdLanded">OMV + 20% + 9% + $350</span>
+          <strong id="bdLanded" class="num" dir="ltr">S$0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdNetArf">Net tiered ARF</span>
+          <strong id="bdNetArf" class="num" dir="ltr">S$0</strong>
+        </div>
+        <div class="bd-cell">
+          <span id="bdPaperLabel">Paper value (Yr 10)</span>
+          <strong id="bdPaper" class="num accent-text" dir="ltr">S$0</strong>
+          <small id="bdPaperSub" class="muted num"></small>
+        </div>
+        <div class="bd-cell">
+          <span id="bdAnnualLabel">Deprec. / yr (Yr 10)</span>
+          <strong id="bdAnnual" class="num" dir="ltr">S$0</strong>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="share" type="button" class="btn-primary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4m0-11l-6.8 4"/></svg>
+          <span data-text="share">Share</span>
+        </button>
+        <button id="copySummary" type="button" class="btn-secondary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-text="copySummary">Copy summary</span>
+        </button>
+        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+      </div>
+      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Rules</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <section class="help-section">
+      <h3 data-text="parfRegimeHeading">PARF Rebate Schedule</h3>
+      <div class="rule-list" role="group">
+        <button type="button" class="rule-btn" data-parf-regime="classic" data-text="parfRegimeClassic">Classic Schedule (75%→50%, max S$60,000 cap)</button>
+        <button type="button" class="rule-btn" data-parf-regime="budget2026" data-text="parfRegime2026">Budget 2026 Schedule (30%→5%, max S$30,000 cap · Feb 2026+)</button>
+      </div>
+      <p data-text="parfRegimeNote"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Region &amp; Official Constants</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="sg-coe-parf.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=sg-coe-parf&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+</body>
+</html>
