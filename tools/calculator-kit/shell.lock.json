@@ -1,0 +1,14 @@
+{
+  "shellVersion": "1.1.0-shell",
+  "slug": "sg-coe-parf",
+  "defaultLang": "en",
+  "accent": "#b91c1c",
+  "accentSoft": "#fef2f2",
+  "hashes": {
+    "calc-shell.js": "b0179bcbbbf1a5904df55312889423a5b1330aedc36fe9255d317654d29b877f",
+    "sw.js": "5a9fd0cfc47a575527029336f18064acb7b9524354bc47dd25fbc27c97b910bc",
+    "site.js": "6ea27b9662234634ee92f2ba504d00ab426300d3332617b6538a2936421efbcb",
+    "download.js": "1de2fbe3f5953b07ce9060b3556eb619101b1570d91cbc34dcfff212421d05f9",
+    "style.css": "5a6c8a1730b69ee704306ce666df4b452930e2cb09b3f3e3f8326e9b115a6dbf"
+  }
+}

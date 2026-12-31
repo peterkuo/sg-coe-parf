@@ -1,0 +1,154 @@
+{
+  "appId": "sg-coe-parf",
+  "defaultEvaluationDate": "2026-06-01",
+  "defaults": {
+    "omvSgd": "40000",
+    "coeSgd": "98000",
+    "deregAgeYears": "9.5",
+    "parfRegime": "post_feb_2026",
+    "vesOffset": "0",
+    "dealerMarginSgd": "0"
+  },
+  "r230Probes": {
+    "amount": {
+      "digits": 0,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": null,
+      "grouped": [
+        "40,000",
+        null
+      ],
+      "min": "1",
+      "max": "1000000",
+      "extra": [
+        ["20000", 20000],
+        ["40000", 40000],
+        ["80000", 80000],
+        ["1000000", 1000000],
+        ["-1", null],
+        ["40000.5", null]
+      ],
+      "basis": "SG-LTA-OMV: Strict positive whole-dollar SGD OMV parser (1..1000000, 0dp, ungrouped, unsigned)"
+    },
+    "fields": {
+      "omvField": {
+        "field": "omvSgd",
+        "outputId": "arfSgd",
+        "evaluationDate": "2026-06-01",
+        "valid": ["60000", 86000],
+        "cases": [["", null], ["0", null], ["-100", null], ["1000001", null], ["40,000", null], ["40000.5", null]],
+        "basis": "OMV in whole SGD (1..1000000, ungrouped, 0dp)"
+      },
+      "coeField": {
+        "field": "coeSgd",
+        "outputId": "coeRebateSgd",
+        "evaluationDate": "2026-06-01",
+        "valid": ["100000", 5000],
+        "cases": [["", null], ["-1", null], ["300001", null], ["98,000", null], ["98000.5", null]],
+        "basis": "COE premium in whole SGD (0..300000, ungrouped, 0dp)"
+      },
+      "ageField": {
+        "field": "deregAgeYears",
+        "outputId": "parfRatePct",
+        "evaluationDate": "2026-06-01",
+        "valid": ["4.0", 30],
+        "cases": [["", null], ["-0.1", null], ["15.1", null], ["9.55", null]],
+        "basis": "Deregistration age in years (0.0..15.0, <=1dp)"
+      },
+      "regimeField": {
+        "field": "parfRegime",
+        "outputId": "parfCapSgd",
+        "evaluationDate": "2026-06-01",
+        "valid": ["feb_2023_to_feb_2026", 60000],
+        "cases": [["", null], ["classic", null], ["budget2026", null]],
+        "basis": "PARF regime enum (post_feb_2026 / feb_2023_to_feb_2026)"
+      },
+      "vesField": {
+        "field": "vesOffset",
+        "outputId": "netArfSgd",
+        "evaluationDate": "2026-06-01",
+        "valid": ["-30000", 18000],
+        "cases": [["", null], ["-25000", null], ["10000", null]],
+        "basis": "VES / EV ARF offset enum (0 / -30000 / -22500 / 15000)"
+      },
+      "marginField": {
+        "field": "dealerMarginSgd",
+        "outputId": "totalDriveAwaySgd",
+        "evaluationDate": "2026-06-01",
+        "valid": ["15000", 213670],
+        "cases": [["", null], ["-1", null], ["200001", null], ["15,000", null], ["15000.5", null]],
+        "basis": "Dealer margin in whole SGD (0..200000, ungrouped, 0dp)"
+      }
+    },
+    "boundaries": {
+      "parf5YrCliff": {
+        "field": "deregAgeYears",
+        "outputId": "parfRatePct",
+        "evaluationDate": "2026-06-01",
+        "before": ["4.9", 30],
+        "at": ["5.0", 30],
+        "after": ["5.1", 25],
+        "basis": "Budget 2026 PARF 5-year cliff: <=5.0 yrs is 30%, >5.0–6.0 yrs drops to 25%"
+      },
+      "parf10YrCliff": {
+        "field": "deregAgeYears",
+        "outputId": "parfRatePct",
+        "evaluationDate": "2026-06-01",
+        "before": ["9.9", 5],
+        "at": ["10.0", 5],
+        "after": ["10.1", 0],
+        "basis": "PARF 10-year eligibility cliff: <=10.0 yrs is 5% (Budget 2026), >10.0 yrs is 0%"
+      },
+      "arf20kTierCliff": {
+        "field": "omvSgd",
+        "outputId": "arfSgd",
+        "evaluationDate": "2026-06-01",
+        "before": ["19999", 19999],
+        "at": ["20000", 20000],
+        "after": ["20001", 20001],
+        "basis": "Progressive ARF Tier 1->2 at S$20,000 (100% then 140%; +S$1 -> round0(1.4)=1, +S$10 -> +14)"
+      }
+    }
+  },
+  "cases": [
+    ["O01", "LAW-SPEC Case 1: OMV S$20,000 -> ARF 100% = S$20,000", {"omvSgd": "20000"}, {"arfSgd": 20000, "netArfSgd": 20000, "exciseDutySgd": 4000, "gstSgd": 2160, "regFeeSgd": 350, "basicLandedSgd": 26510, "parfRatePct": 5, "parfRebateSgd": 1000, "isParfCapped": false}, "20,000 * 100% = 20,000 ARF; 5% PARF = 1,000"],
+    ["O02", "LAW-SPEC Case 2: OMV S$40,000 -> ARF = S$48,000 (default)", {}, {"arfSgd": 48000, "netArfSgd": 48000, "exciseDutySgd": 8000, "gstSgd": 4320, "regFeeSgd": 350, "basicLandedSgd": 52670, "statutoryCostSgd": 198670, "totalDriveAwaySgd": 198670, "parfRatePct": 5, "parfCapSgd": 30000, "parfRebateSgd": 2400, "isParfCapped": false, "coeRebateSgd": 4900, "paperValueSgd": 7300, "netCostSgd": 191370, "annualDeprecSgd": 20144, "monthlyDeprecSgd": 1679}, "20k*100% + 20k*140% = 48,000; Budget 2026 9.5y 5% = 2,400; COE 5% of 98k = 4,900"],
+    ["O03", "LAW-SPEC Case 3: OMV S$60,000 -> ARF = S$86,000", {"omvSgd": "60000"}, {"arfSgd": 86000, "netArfSgd": 86000, "parfRatePct": 5, "parfRebateSgd": 4300, "isParfCapped": false}, "48,000 + 20,000 * 190% = 86,000; 5% = 4,300"],
+    ["O04", "LAW-SPEC Case 4: Budget 2026 PARF at 9.5 yrs, OMV 40k -> S$2,400", {"omvSgd": "40000", "deregAgeYears": "9.5", "parfRegime": "post_feb_2026"}, {"arfSgd": 48000, "parfRatePct": 5, "parfCapSgd": 30000, "parfRebateSgd": 2400, "isParfCapped": false}, "48,000 * 5% = 2,400 < 30,000 cap"],
+    ["O05", "LAW-SPEC Case 5: Budget 2026 PARF at 4.0 yrs, OMV 80k -> capped S$30,000", {"omvSgd": "80000", "deregAgeYears": "4.0", "parfRegime": "post_feb_2026"}, {"arfSgd": 136000, "parfRatePct": 30, "parfUncappedSgd": 40800, "parfCapSgd": 30000, "parfRebateSgd": 30000, "isParfCapped": true}, "ARF 136k * 30% = 40,800 -> capped at S$30,000"],
+    ["O06", "ARF Tier 5 (>S$80k at 320%): OMV S$100,000 -> ARF S$200,000", {"omvSgd": "100000"}, {"arfSgd": 200000, "netArfSgd": 200000, "parfRebateSgd": 10000, "isParfCapped": false}, "136,000 + 20,000 * 320% = 200,000; 5% = 10,000"],
+    ["O07", "ARF Tier 5 ultra-luxury: OMV S$250,000 -> ARF S$680,000, capped S$30k even at 9.5y", {"omvSgd": "250000", "deregAgeYears": "9.5"}, {"arfSgd": 680000, "parfRatePct": 5, "parfUncappedSgd": 34000, "parfRebateSgd": 30000, "isParfCapped": true}, "136k + 170k*320% = 680,000; 5% = 34,000 -> capped S$30,000"],
+    ["O08", "OMV S$10,000 (mid Tier 1, 100%)", {"omvSgd": "10000", "deregAgeYears": "10.0"}, {"arfSgd": 10000, "exciseDutySgd": 2000, "gstSgd": 1080, "basicLandedSgd": 13430, "parfRebateSgd": 500, "coeRebateSgd": 0}, "10k * 100% = 10k; 10y COE rebate = 0"],
+    ["O09", "OMV S$30,000 (mid Tier 2, 140%)", {"omvSgd": "30000", "deregAgeYears": "10.0"}, {"arfSgd": 34000, "parfRebateSgd": 1700, "coeRebateSgd": 0}, "20k + 10k*140% = 34,000; 5% = 1,700"],
+    ["O10", "OMV S$50,000 (mid Tier 3, 190%)", {"omvSgd": "50000", "deregAgeYears": "10.0"}, {"arfSgd": 67000, "parfRebateSgd": 3350}, "48k + 10k*190% = 67,000; 5% = 3,350"],
+    ["O11", "OMV S$70,000 (mid Tier 4, 250%)", {"omvSgd": "70000", "deregAgeYears": "10.0"}, {"arfSgd": 111000, "parfRebateSgd": 5550}, "86k + 10k*250% = 111,000; 5% = 5,550"],
+    ["O12", "Budget 2026 PARF age 0.0 yrs -> 30%, full COE rebate", {"deregAgeYears": "0.0"}, {"parfRatePct": 30, "parfRebateSgd": 14400, "coeRebateSgd": 98000, "paperValueSgd": 112400, "netCostSgd": 86270, "annualDeprecSgd": 86270}, "48k*30%=14,400; 100% COE=98,000; age 0 uses 1-yr divisor"],
+    ["O13", "Budget 2026 PARF age 5.0 yrs (exact upper <=5) -> 30%", {"deregAgeYears": "5.0"}, {"parfRatePct": 30, "parfRebateSgd": 14400, "coeRebateSgd": 49000, "paperValueSgd": 63400, "netCostSgd": 135270, "annualDeprecSgd": 27054}, "48k*30%=14,400; 50% COE=49,000; 135,270/5 = 27,054"],
+    ["O14", "Budget 2026 PARF age 5.1 yrs (>5–6) -> 25%", {"deregAgeYears": "5.1"}, {"parfRatePct": 25, "parfRebateSgd": 12000, "coeRebateSgd": 48020, "paperValueSgd": 60020}, "48k*25%=12,000; 49% of 98k = 48,020"],
+    ["O15", "Budget 2026 PARF age 6.0 yrs (exact upper <=6) -> 25%", {"deregAgeYears": "6.0"}, {"parfRatePct": 25, "parfRebateSgd": 12000, "coeRebateSgd": 39200, "paperValueSgd": 51200}, "48k*25%=12,000; 40% of 98k = 39,200"],
+    ["O16", "Budget 2026 PARF age 6.1 yrs (>6–7) -> 20%", {"deregAgeYears": "6.1"}, {"parfRatePct": 20, "parfRebateSgd": 9600, "coeRebateSgd": 38220}, "48k*20%=9,600; 39% of 98k = 38,220"],
+    ["O17", "Budget 2026 PARF age 7.0 yrs (exact upper <=7) -> 20%", {"deregAgeYears": "7.0"}, {"parfRatePct": 20, "parfRebateSgd": 9600, "coeRebateSgd": 29400}, "48k*20%=9,600; 30% of 98k = 29,400"],
+    ["O18", "Budget 2026 PARF age 7.1 yrs (>7–8) -> 15%", {"deregAgeYears": "7.1"}, {"parfRatePct": 15, "parfRebateSgd": 7200, "coeRebateSgd": 28420}, "48k*15%=7,200; 29% of 98k = 28,420"],
+    ["O19", "Budget 2026 PARF age 8.0 yrs (exact upper <=8) -> 15%", {"deregAgeYears": "8.0"}, {"parfRatePct": 15, "parfRebateSgd": 7200, "coeRebateSgd": 19600}, "48k*15%=7,200; 20% of 98k = 19,600"],
+    ["O20", "Budget 2026 PARF age 8.1 yrs (>8–9) -> 10%", {"deregAgeYears": "8.1"}, {"parfRatePct": 10, "parfRebateSgd": 4800, "coeRebateSgd": 18620}, "48k*10%=4,800; 19% of 98k = 18,620"],
+    ["O21", "Budget 2026 PARF age 9.0 yrs (exact upper <=9) -> 10%", {"deregAgeYears": "9.0"}, {"parfRatePct": 10, "parfRebateSgd": 4800, "coeRebateSgd": 9800}, "48k*10%=4,800; 10% of 98k = 9,800"],
+    ["O22", "Budget 2026 PARF age 10.0 yrs (exact upper <=10) -> 5%, COE 0", {"deregAgeYears": "10.0"}, {"parfRatePct": 5, "parfRebateSgd": 2400, "coeRebateSgd": 0, "paperValueSgd": 2400, "netCostSgd": 196270, "annualDeprecSgd": 19627, "monthlyDeprecSgd": 1636}, "48k*5%=2,400; COE=0; 196,270/10=19,627; /12=1,636"],
+    ["O23", "Budget 2026 PARF age 10.1 yrs (>10) -> 0% PARF, 0 COE", {"deregAgeYears": "10.1"}, {"parfRatePct": 0, "parfRebateSgd": 0, "coeRebateSgd": 0, "paperValueSgd": 0, "netCostSgd": 198670}, "Post-10yr COE renewal: PARF=0, COE=0"],
+    ["O24", "Budget 2026 PARF age 15.0 yrs (max age) -> 0% PARF, 0 COE", {"deregAgeYears": "15.0"}, {"parfRatePct": 0, "parfRebateSgd": 0, "coeRebateSgd": 0, "paperValueSgd": 0, "annualDeprecSgd": 13245}, "198,670 / 15 = 13,244.67 -> 13,245"],
+    ["O25", "Classic Feb 2023-Feb 2026 PARF at 9.5 yrs, OMV 40k -> 50% = S$24,000", {"parfRegime": "feb_2023_to_feb_2026", "deregAgeYears": "9.5"}, {"parfRatePct": 50, "parfCapSgd": 60000, "parfRebateSgd": 24000, "isParfCapped": false, "paperValueSgd": 28900}, "Classic 50% of 48k = 24,000 + COE 4,900 = 28,900"],
+    ["O26", "Classic PARF at 5.0 yrs, OMV 40k -> 75% = S$36,000 (uncapped)", {"parfRegime": "feb_2023_to_feb_2026", "deregAgeYears": "5.0"}, {"parfRatePct": 75, "parfCapSgd": 60000, "parfRebateSgd": 36000, "isParfCapped": false}, "Classic 75% of 48k = 36,000 < 60,000 cap"],
+    ["O27", "Classic PARF at 5.0 yrs, OMV 80k (ARF 136k) -> 75% = 102k -> capped S$60,000", {"omvSgd": "80000", "parfRegime": "feb_2023_to_feb_2026", "deregAgeYears": "5.0"}, {"arfSgd": 136000, "parfRatePct": 75, "parfUncappedSgd": 102000, "parfCapSgd": 60000, "parfRebateSgd": 60000, "isParfCapped": true}, "136k * 75% = 102,000 -> capped at S$60,000"],
+    ["O28", "Classic PARF at 6.5 yrs (>6–7) -> 65%", {"parfRegime": "feb_2023_to_feb_2026", "deregAgeYears": "6.5"}, {"parfRatePct": 65, "parfRebateSgd": 31200}, "48k * 65% = 31,200"],
+    ["O29", "Classic PARF at 7.5 yrs (>7–8) -> 60%", {"parfRegime": "feb_2023_to_feb_2026", "deregAgeYears": "7.5"}, {"parfRatePct": 60, "parfRebateSgd": 28800}, "48k * 60% = 28,800"],
+    ["O30", "Classic PARF at 8.5 yrs (>8–9) -> 55%", {"parfRegime": "feb_2023_to_feb_2026", "deregAgeYears": "8.5"}, {"parfRatePct": 55, "parfRebateSgd": 26400}, "48k * 55% = 26,400"],
+    ["O31", "EV VES+EEAI −S$30,000 offset on OMV 35k (ARF 41k -> Net ARF 11k)", {"omvSgd": "35000", "vesOffset": "-30000", "deregAgeYears": "10.0"}, {"arfSgd": 41000, "netArfSgd": 11000, "parfRebateSgd": 550}, "Gross ARF 41k - 30k = 11k; 5% = 550"],
+    ["O32", "EV −S$30,000 offset floors Net ARF at S$0 when OMV 20k (ARF 20k)", {"omvSgd": "20000", "vesOffset": "-30000", "deregAgeYears": "5.0"}, {"arfSgd": 20000, "netArfSgd": 0, "parfRebateSgd": 0, "isParfCapped": false}, "max(0, 20k - 30k) = 0; PARF = 0"],
+    ["O33", "VES Band C1 +S$15,000 surcharge on OMV 40k (ARF 48k -> Net ARF 63k)", {"omvSgd": "40000", "vesOffset": "15000", "deregAgeYears": "9.5"}, {"arfSgd": 48000, "netArfSgd": 63000, "parfRebateSgd": 3150}, "48k + 15k = 63k; 5% = 3,150"],
+    ["O34", "Dealer margin S$15,000 + Cat B COE S$115,000 + VES A −S$22,500", {"omvSgd": "40000", "coeSgd": "115000", "vesOffset": "-22500", "dealerMarginSgd": "15000", "deregAgeYears": "10.0"}, {"arfSgd": 48000, "netArfSgd": 25500, "statutoryCostSgd": 193170, "totalDriveAwaySgd": 208170, "parfRebateSgd": 1275, "coeRebateSgd": 0, "netCostSgd": 206895, "annualDeprecSgd": 20690}, "52,670 + 25,500 + 115,000 = 193,170; +15k = 208,170; PARF 5% of 25.5k = 1,275; net 206,895/10 = 20,690"]
+  ]
+}

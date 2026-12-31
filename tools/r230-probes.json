@@ -1,0 +1,279 @@
+{
+  "amount": {
+    "digits": 0,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": null,
+    "grouped": [
+      "40,000",
+      null
+    ],
+    "min": "1",
+    "max": "1000000",
+    "extra": [
+      [
+        "20000",
+        20000
+      ],
+      [
+        "40000",
+        40000
+      ],
+      [
+        "80000",
+        80000
+      ],
+      [
+        "1000000",
+        1000000
+      ],
+      [
+        "-1",
+        null
+      ],
+      [
+        "40000.5",
+        null
+      ]
+    ],
+    "basis": "SG-LTA-OMV: Strict positive whole-dollar SGD OMV parser (1..1000000, 0dp, ungrouped, unsigned)"
+  },
+  "fields": {
+    "omvField": {
+      "field": "omvSgd",
+      "outputId": "arfSgd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "60000",
+        86000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "0",
+          null
+        ],
+        [
+          "-100",
+          null
+        ],
+        [
+          "1000001",
+          null
+        ],
+        [
+          "40,000",
+          null
+        ],
+        [
+          "40000.5",
+          null
+        ]
+      ],
+      "basis": "OMV in whole SGD (1..1000000, ungrouped, 0dp)"
+    },
+    "coeField": {
+      "field": "coeSgd",
+      "outputId": "coeRebateSgd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "100000",
+        5000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "300001",
+          null
+        ],
+        [
+          "98,000",
+          null
+        ],
+        [
+          "98000.5",
+          null
+        ]
+      ],
+      "basis": "COE premium in whole SGD (0..300000, ungrouped, 0dp)"
+    },
+    "ageField": {
+      "field": "deregAgeYears",
+      "outputId": "parfRatePct",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "4.0",
+        30
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-0.1",
+          null
+        ],
+        [
+          "15.1",
+          null
+        ],
+        [
+          "9.55",
+          null
+        ]
+      ],
+      "basis": "Deregistration age in years (0.0..15.0, <=1dp)"
+    },
+    "regimeField": {
+      "field": "parfRegime",
+      "outputId": "parfCapSgd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "feb_2023_to_feb_2026",
+        60000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "classic",
+          null
+        ],
+        [
+          "budget2026",
+          null
+        ]
+      ],
+      "basis": "PARF regime enum (post_feb_2026 / feb_2023_to_feb_2026)"
+    },
+    "vesField": {
+      "field": "vesOffset",
+      "outputId": "netArfSgd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "-30000",
+        18000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-25000",
+          null
+        ],
+        [
+          "10000",
+          null
+        ]
+      ],
+      "basis": "VES / EV ARF offset enum (0 / -30000 / -22500 / 15000)"
+    },
+    "marginField": {
+      "field": "dealerMarginSgd",
+      "outputId": "totalDriveAwaySgd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "15000",
+        213670
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "200001",
+          null
+        ],
+        [
+          "15,000",
+          null
+        ],
+        [
+          "15000.5",
+          null
+        ]
+      ],
+      "basis": "Dealer margin in whole SGD (0..200000, ungrouped, 0dp)"
+    }
+  },
+  "boundaries": {
+    "parf5YrCliff": {
+      "field": "deregAgeYears",
+      "outputId": "parfRatePct",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "4.9",
+        30
+      ],
+      "at": [
+        "5.0",
+        30
+      ],
+      "after": [
+        "5.1",
+        25
+      ],
+      "basis": "Budget 2026 PARF 5-year cliff: <=5.0 yrs is 30%, >5.0–6.0 yrs drops to 25%"
+    },
+    "parf10YrCliff": {
+      "field": "deregAgeYears",
+      "outputId": "parfRatePct",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "9.9",
+        5
+      ],
+      "at": [
+        "10.0",
+        5
+      ],
+      "after": [
+        "10.1",
+        0
+      ],
+      "basis": "PARF 10-year eligibility cliff: <=10.0 yrs is 5% (Budget 2026), >10.0 yrs is 0%"
+    },
+    "arf20kTierCliff": {
+      "field": "omvSgd",
+      "outputId": "arfSgd",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "19999",
+        19999
+      ],
+      "at": [
+        "20000",
+        20000
+      ],
+      "after": [
+        "20001",
+        20001
+      ],
+      "basis": "Progressive ARF Tier 1->2 at S$20,000 (100% then 140%; +S$1 -> round0(1.4)=1, +S$10 -> +14)"
+    }
+  }
+}

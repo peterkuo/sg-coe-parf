@@ -1,0 +1,74 @@
+{
+  "version": "1.2.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "SG-LTA-OMV: Strict positive whole-dollar SGD OMV parser (1..1000000, 0dp, ungrouped, unsigned)",
+      "regional": true
+    },
+    "omvField": {
+      "kind": "field",
+      "basis": "OMV in whole SGD (1..1000000, ungrouped, 0dp)",
+      "regional": true
+    },
+    "coeField": {
+      "kind": "field",
+      "basis": "COE premium in whole SGD (0..300000, ungrouped, 0dp)",
+      "regional": true
+    },
+    "ageField": {
+      "kind": "field",
+      "basis": "Deregistration age in years (0.0..15.0, <=1dp)",
+      "regional": true
+    },
+    "regimeField": {
+      "kind": "field",
+      "basis": "PARF regime enum (post_feb_2026 / feb_2023_to_feb_2026)",
+      "regional": true
+    },
+    "vesField": {
+      "kind": "field",
+      "basis": "VES / EV ARF offset enum (0 / -30000 / -22500 / 15000)",
+      "regional": true
+    },
+    "marginField": {
+      "kind": "field",
+      "basis": "Dealer margin in whole SGD (0..200000, ungrouped, 0dp)",
+      "regional": true
+    },
+    "parf5YrCliff": {
+      "kind": "boundary",
+      "basis": "Budget 2026 PARF 5-year cliff: <=5.0 yrs is 30%, >5.0–6.0 yrs drops to 25%",
+      "regional": true
+    },
+    "parf10YrCliff": {
+      "kind": "boundary",
+      "basis": "PARF 10-year eligibility cliff: <=10.0 yrs is 5% (Budget 2026), >10.0 yrs is 0%",
+      "regional": true
+    },
+    "arf20kTierCliff": {
+      "kind": "boundary",
+      "basis": "Progressive ARF Tier 1->2 at S$20,000 (100% then 140%; +S$1 -> round0(1.4)=1, +S$10 -> +14)",
+      "regional": true
+    }
+  }
+}

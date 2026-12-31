@@ -1,0 +1,72 @@
+{
+  "slug": "sg-coe-parf",
+  "region": "SG",
+  "modelFamily": "M11",
+  "defaultLang": "en",
+  "themeColor": "#b91c1c",
+  "bgColor": "#f7f7f4",
+  "displayNameEn": "SG COE & PARF Depreciation",
+  "displayNameZh": "新加坡擁車 COE 與 PARF 拆解",
+  "shortName": "SG COE & PARF Calc",
+  "descriptionEn": "Calculate 2026 Singapore LTA car ownership costs offline: progressive ARF (100%–320% of OMV), Budget 2026 PARF rebate (30%–5%, S$30,000 cap) vs pre-Feb-2026 classic (75%–50%, S$60,000 cap), pro-rata COE rebate, VES/EV offset, and annual depreciation.",
+  "langs": ["en", "zh-TW", "zh-CN"],
+  "presets": {
+    "budget2026CatA": {
+      "omvSgd": "40000",
+      "coeSgd": "98000",
+      "deregAgeYears": "9.5",
+      "parfRegime": "post_feb_2026",
+      "vesOffset": "0",
+      "dealerMarginSgd": "0"
+    },
+    "luxuryCap30k": {
+      "omvSgd": "80000",
+      "coeSgd": "115000",
+      "deregAgeYears": "4.0",
+      "parfRegime": "post_feb_2026",
+      "vesOffset": "0",
+      "dealerMarginSgd": "15000"
+    },
+    "evCatA": {
+      "omvSgd": "35000",
+      "coeSgd": "98000",
+      "deregAgeYears": "10.0",
+      "parfRegime": "post_feb_2026",
+      "vesOffset": "-30000",
+      "dealerMarginSgd": "15000"
+    },
+    "classicPre2026": {
+      "omvSgd": "40000",
+      "coeSgd": "98000",
+      "deregAgeYears": "9.5",
+      "parfRegime": "feb_2023_to_feb_2026",
+      "vesOffset": "0",
+      "dealerMarginSgd": "0"
+    }
+  },
+  "directoryNames": {
+    "en": "SG COE & PARF Depreciation",
+    "zh-TW": "新加坡擁車 COE 與 PARF 拆解",
+    "zh-CN": "新加坡拥车 COE 与 PARF 拆解",
+    "ja": "シンガポールCOE・PARF減価計算",
+    "ko": "싱가포르 COE·PARF 감가 계산기",
+    "es": "Depreciación COE y PARF (Singapur)",
+    "pt": "Depreciação COE e PARF (Singapura)",
+    "fr": "Dépréciation COE & PARF (Singapour)",
+    "de": "SG COE- & PARF-Abschreibung",
+    "it": "Svalutazione COE e PARF (Singapore)",
+    "ru": "Расчёт COE и PARF (Сингапур)",
+    "tr": "SG COE ve PARF Değer Kaybı",
+    "ar": "حاسبة COE وPARF (سنغافورة)",
+    "hi": "सिंगापुर COE व PARF मूल्यह्रास",
+    "bn": "সিঙ্গাপুর COE ও PARF অবচয়",
+    "id": "Depresiasi COE & PARF (Singapura)",
+    "vi": "Khấu hao COE & PARF (Singapore)",
+    "th": "คำนวณค่าเสื่อม COE & PARF (สิงคโปร์)"
+  },
+  "lawScopeZh": "新加坡陸路交通管理局（LTA）2026 擁車稅費（OMV 階梯 ARF 100%–320%、Budget 2026 PARF 回扣 30%→5%／S$30,000 上限與歷史 75%→50%／S$60,000 上限、20% 關稅、9% GST、S$350 註冊費、COE 剩餘按比例回扣與 VES/EV 抵減）之桌機雙欄、手機觸控與 A4 列印",
+  "taskSummaryZh": "新加坡擁車 OMV 階梯 ARF、COE 剩餘回扣與 Budget 2026 PARF 回扣上限即時試算、情境預設、CSV 匯出與 A4 列印",
+  "phoneMinimumZh": "觸控目標 ≥ 44px，首屏即見 3 項核心 KPI 指標（PARF 回扣、車紙殘值、年均折舊）與完整明細",
+  "phoneReasonZh": "行動裝置快速查核 2026 新加坡 Budget 2026 PARF 上限、階梯 ARF 與擁車折舊",
+  "desktopReasonZh": "桌面瀏覽器核對 2026 LTA 官方稅費明細、Budget 2026 與歷史方案比較與 A4 列印存檔"
+}
