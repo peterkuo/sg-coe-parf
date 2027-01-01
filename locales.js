@@ -97,7 +97,8 @@ const messages = {
     checking: 'Checking…',
     latest: 'Already up to date.',
     updated: 'Update saved — applies next launch.',
-    updateFailed: 'Update check failed.'
+    updateFailed: 'Update check failed.',
+    shareApp: "Share this app"
   },
   'zh-TW': {
     title: '新加坡擁車 COE 與 PARF 拆解（2026）',
@@ -195,7 +196,8 @@ const messages = {
     checking: '檢查中…',
     latest: '已是最新版本。',
     updated: '已儲存更新，下次開啟生效。',
-    updateFailed: '檢查更新失敗。'
+    updateFailed: '檢查更新失敗。',
+    shareApp: "分享這個 App"
   },
   'zh-CN': {
     title: '新加坡拥车 COE 与 PARF 拆解（2026）',
@@ -293,7 +295,8 @@ const messages = {
     checking: '检查中…',
     latest: '已是最新版本。',
     updated: '已保存更新，下次打开生效。',
-    updateFailed: '检查更新失败。'
+    updateFailed: '检查更新失败。',
+    shareApp: "分享这个 App"
   }
 };
 

@@ -10,7 +10,7 @@
   <meta property="og:title" content="SG COE &amp; PARF Depreciation">
   <meta property="og:description" content="Offline 2026 Singapore LTA calculator for progressive ARF (100%–320%), Budget 2026 PARF rebate (30%–5%, S$30k cap), pro-rata COE rebate, and annual depreciation.">
   <title>SG COE &amp; PARF Depreciation (2026)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-aTffu5B7QKdVr1jbeG02MjbOfSXC04xRsfuyPUoe2Rc=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-kbJT3jS6JZfoYqIceQNxvaJZbDXIPieonQOqI9PDEHU=' 'sha256-kzoKZStYIHdjNlw+MWfBQVlJTUccmJ5uLX+snCSrGEs=' 'sha256-v/lLPliI9X6PR6b0Ho/sWu41h7qr+oQIxE2/cQ2mgl4=' 'sha256-P6RGcH9pJQqcTq0tY3LzqiILytiI0EvmvSLYZN/ayPw='; style-src 'sha256-QhcMmWzrU4Dhm0lNyBIiyGaBLvJxRZ5/aPN/qYZYQpY='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2nZo/F03oOyroxZzVbhkbNLxnE6PJE+xiRUr5cMzcX4=' 'sha256-ZgTngOaNoHM9PLNzDsBSV2y96/+bWr+2NuUg86QiIn8=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-kbJT3jS6JZfoYqIceQNxvaJZbDXIPieonQOqI9PDEHU=' 'sha256-kzoKZStYIHdjNlw+MWfBQVlJTUccmJ5uLX+snCSrGEs=' 'sha256-v/lLPliI9X6PR6b0Ho/sWu41h7qr+oQIxE2/cQ2mgl4=' 'sha256-fgAWO5zbGKnOwNkeq2OUKUiDV/NtOkz+AGJnRBXyJPE='; style-src 'sha256-QhcMmWzrU4Dhm0lNyBIiyGaBLvJxRZ5/aPN/qYZYQpY='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -636,9 +636,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <p data-text="fixedVersion"></p>
-  </dialog>
+    <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
+</dialog>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -740,7 +741,8 @@ const messages = {
     checking: 'Checking…',
     latest: 'Already up to date.',
     updated: 'Update saved — applies next launch.',
-    updateFailed: 'Update check failed.'
+    updateFailed: 'Update check failed.',
+    shareApp: "Share this app"
   },
   'zh-TW': {
     title: '新加坡擁車 COE 與 PARF 拆解（2026）',
@@ -838,7 +840,8 @@ const messages = {
     checking: '檢查中…',
     latest: '已是最新版本。',
     updated: '已儲存更新，下次開啟生效。',
-    updateFailed: '檢查更新失敗。'
+    updateFailed: '檢查更新失敗。',
+    shareApp: "分享這個 App"
   },
   'zh-CN': {
     title: '新加坡拥车 COE 与 PARF 拆解（2026）',
@@ -936,7 +939,8 @@ const messages = {
     checking: '检查中…',
     latest: '已是最新版本。',
     updated: '已保存更新，下次打开生效。',
-    updateFailed: '检查更新失败。'
+    updateFailed: '检查更新失败。',
+    shareApp: "分享这个 App"
   }
 };
 
@@ -8651,6 +8655,20 @@ function mountCalculatorWorkbench(config) {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>
